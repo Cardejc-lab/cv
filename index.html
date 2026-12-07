@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<title>Julio César Cárdenas Soto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a CV that reads like a well-made finance report, confident but calm
+   IDEA an annual report cover: deep brand band, the career as a time-scale ribbon, results as report graphics
+   PICTURE the 1997–2026 career ribbon at true time scale, plus animated before/after results
+   COLOUR deep teal ground for the cover, warm paper below, claret for "before", gold highlight
+   TYPE Libre Franklin 900 display + Libre Franklin text
+   LAYOUT laptop: cover band with name left and Lipu panel right, ribbon full width; phone: stacked, ribbon vertical */
+:root{color-scheme:light dark;--bg:light-dark(#faf6f2,#14100e);--paper:light-dark(#ffffff,#1f1916);--ink:light-dark(#1a1817,#f3ece7);--soft:light-dark(#5e5550,#bdb1aa);--line:light-dark(#eadfd8,#362c27);--deep:light-dark(#0b4a52,#0a3a40);--deep2:light-dark(#0e5d67,#0f4a52);--teal:light-dark(#0d7680,#4cc0c9);--claret:light-dark(#a8123f,#ef6f8e);--gold:#f2b134;--tint:light-dark(#fdeee8,#2a201c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:900;font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:36em}
+.meta{color:var(--soft);font-size:15px}
+.cover{background:radial-gradient(120% 90% at 100% 0%,var(--deep2),var(--deep) 60%);color:#f4fbfb;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,80px));position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.05);pointer-events:none}
+.hero{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr);position:relative;z-index:1}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.role{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.pill{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.cover .lead{color:#dcefef}
+.cover .meta{color:#a9d3d6}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:10px;border:0;background:var(--gold);color:#1a1817;font:700 16px "Libre Franklin",sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px}
+.glass h3{font-size:15px;font-weight:600;color:#bfe3e5;margin-bottom:6px}
+.ba{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.14)}
+.ba .ic{width:36px;height:36px;border-radius:10px;background:rgba(242,177,52,.16);display:grid;place-items:center;grid-row:span 2}
+.ba .ic svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ba .k{font-size:13px;color:#a9d3d6;font-weight:600}
+.ba .v{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ba .was{color:#f3a4b8;text-decoration:line-through;text-decoration-thickness:1px;font-size:14px}
+.ba .now{font-weight:700;font-size:17px;color:#fff}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.glass .note{color:#a9d3d6}
+.ribbon{padding-top:clamp(20px,3vw,36px)}
+.rib{display:flex;height:58px;border-radius:12px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.seg{position:relative;display:flex;align-items:flex-end;padding:8px 10px;color:#fff;font-size:13px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden}
+.seg+.seg{border-left:2px solid var(--bg)}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--soft);margin-top:8px;font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:0;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.ribkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 20px;margin-top:18px}
+.rk{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;font-size:14px}
+.rk i{width:14px;height:14px;border-radius:4px;margin-top:3px}
+.rk b{display:block}
+@media(max-width:600px){.seg span{display:none}}
+.results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));margin-top:24px}
+.rc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rc .big{font-weight:900;font-size:clamp(40px,5vw,54px);line-height:1;letter-spacing:-.03em;color:var(--teal)}
+.rc .lab{font-weight:600;margin:6px 0 14px}
+.track{position:relative;height:40px}
+.track .rail{position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.track .fill{position:absolute;top:17px;height:6px;background:var(--teal);opacity:.3;border-radius:3px}
+.dot{position:absolute;top:11px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%)}
+.dot.b{background:var(--claret)}.dot.a{background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
+.dot span{position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700}
+.dot.b span{color:var(--claret)}.dot.a span{color:var(--teal)}
+.rc small{display:block;color:var(--soft);font-size:13px;margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.dot.a,.track .fill{transition:left 1.2s cubic-bezier(.2,.8,.2,1),width 1.2s cubic-bezier(.2,.8,.2,1)}}
+.quiz{background:var(--tint)}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.bar{width:min(320px,100%)}
+.bar .t{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:6px}
+.bar .b{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar .b i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .5s}
+.qgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.q:last-child{grid-column:1/-1}}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-content:start}
+.q.done{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--tint);color:var(--teal);grid-row:span 3}
+.q.done .num{background:var(--teal);color:#fff}
+.q h3{margin:8px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Libre Franklin",sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+.opt:focus-visible,.sel:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ans{margin-top:14px;font-size:15px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--teal) 9%,var(--paper));border-left:4px solid var(--teal)}
+.ans.no{background:color-mix(in srgb,var(--claret) 8%,var(--paper));border-color:var(--claret)}
+.ans.mid{background:color-mix(in srgb,var(--gold) 14%,var(--paper));border-color:var(--gold)}
+.sel{font:16px "Libre Franklin",sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.verdict{margin-top:22px;border-radius:16px;padding:24px;background:var(--deep);color:#f4fbfb;display:grid;gap:8px}
+.verdict.out{background:var(--paper);color:var(--ink);border:1px solid var(--claret)}
+.verdict h3{font-size:24px;font-weight:800}
+.verdict .btn.ghost{color:inherit}
+.sec-h{display:grid;gap:6px;margin-bottom:26px;max-width:46em}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin:0 0 30px;counter-reset:f}
+.st{position:relative;background:var(--deep);color:#e8f6f6;border-radius:12px;padding:16px 16px 16px 18px;font-size:14px}
+.st b{display:block;font-size:16px;color:#fff;margin-bottom:2px}
+.st::before{counter-increment:f;content:counter(f);position:absolute;top:12px;right:14px;font-weight:900;font-size:28px;color:rgba(242,177,52,.5);line-height:1}
+.cases{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.case:first-child{grid-column:1/-1}}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.case .top{display:flex;align-items:center;gap:14px;padding:18px 20px;background:color-mix(in srgb,var(--c) 12%,var(--paper));border-bottom:1px solid var(--line)}
+.case .ci{width:44px;height:44px;border-radius:12px;background:var(--c);display:grid;place-items:center;flex:none}
+.case .ci svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.case .tag{font-size:13px;font-weight:700;color:var(--c)}
+.case h3{margin:0}
+.case dl{margin:0;padding:16px 20px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:15px}
+.case dt{font-weight:700;color:var(--soft);font-size:13px;padding-top:2px}
+.case dd{margin:0}
+.obs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(17em,1fr))}
+.ob{background:var(--paper);border-radius:14px;padding:20px;border:1px solid var(--line);position:relative}
+.ob::before{content:"“";position:absolute;top:-6px;right:14px;font:900 64px/1 "Libre Franklin",sans-serif;color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.ob b{display:block;font-size:17px;margin-bottom:6px;padding-right:30px}
+.ob span{color:var(--soft);font-size:15px}
+.cv{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cv{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+.jobs{position:relative;padding-left:26px}
+.jobs::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.job{position:relative;padding:0 0 26px}
+.job::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--jc,var(--teal))}
+.job .d{font-size:14px;font-weight:600;color:var(--jc,var(--teal))}
+.job ul{margin:8px 0 0;padding-left:18px}.job li{margin-bottom:5px}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;align-self:start}
+.side h3{margin-top:20px;color:var(--teal);font-size:16px}
+.side h3:first-of-type{margin-top:8px}
+.side ul{padding-left:18px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--tint)}
+.edu{background:color-mix(in srgb,var(--gold) 16%,var(--paper));border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+footer.band{background:var(--deep);color:#f4fbfb}
+footer a{color:var(--gold);font-weight:700}
+.contact{display:flex;flex-wrap:wrap;gap:14px 28px;font-size:18px;margin-top:8px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.reveal{animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+
+<header class="band cover"><div class="wrap hero">
+  <div>
+    <h1>Julio César Cárdenas Soto</h1>
+    <div class="role"><span class="pill">Analista Financiero</span><span class="pill">Pricing</span><span class="pill">FP&amp;A</span><span class="pill">Business Intelligence</span></div>
+    <p class="lead">Hoy construyo la plataforma de inteligencia de negocio de Lipu by Traxión. Antes, 22 años en Whirlpool México a cargo del Profit Plan, el forecast de ventas y los precios.</p>
+    <p class="meta">Monterrey, N.L. · Presencial, híbrido o remoto en México</p>
+    <div class="row">
+      <button class="btn" id="reto" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Deme 30 segundos antes de descartarme</button>
+      <button class="btn ghost" id="skip" type="button">Ver perfil completo</button>
+    </div>
+  </div>
+  <div class="glass" aria-label="Antes y después en Lipu">
+    <h3>Hoy en Lipu by Traxión: antes y después de la plataforma que construí</h3>
+    <div id="lipu"></div>
+    <p class="note">Plataforma en desarrollo desde abril 2026.</p>
+  </div>
+</div></header>
+
+<section class="band ribbon"><div class="wrap">
+  <h2>29 años entre finanzas, precios y datos</h2>
+  <div class="rib" id="rib" role="img" aria-label="Trayectoria de 1997 a 2026"></div>
+  <div class="ticks" id="ticks"></div>
+  <div class="ribkey" id="ribkey"></div>
+  <div class="results" id="dumb"></div>
+  <p class="note">Resultados de mi gestión en Whirlpool México. Refacturación expresada como índice: antes = 100.</p>
+</div></section>
+
+<section class="band quiz" id="encaje" hidden><div class="wrap reveal">
+  <div class="qhead">
+    <div><h2>Gracias por los 30 segundos</h2><p class="lead" style="margin:0">Elija lo que pide el puesto. Cada respuesta es mi situación real, sin adornos; si no coincidimos, se lo digo yo.</p></div>
+    <div class="bar"><div class="t"><span>Avance</span><span id="prog">0 de 5</span></div><div class="b"><i id="pbar"></i></div></div>
+  </div>
+  <div class="qgrid" id="qs"></div>
+  <div id="verdict"></div>
+</div></section>
+
+<div id="perfil" hidden>
+<section class="band"><div class="wrap">
+  <div class="sec-h"><h2>Lo que estoy construyendo hoy</h2><p class="lead">En Lipu by Traxión (transporte de personal) muestro qué problema resuelve cada desarrollo. Migré los tableros de Power BI a una plataforma web propia porque la operación genera datos más rápido de lo que Power BI permitía actualizar e historizar.</p></div>
+  <div class="flow" aria-label="Arquitectura de la plataforma">
+    <div class="st"><b>Fuentes</b>Excel de varias áreas y bases Access con historial completo</div>
+    <div class="st"><b>Validación</b>Candados a prueba de errores en cada carga</div>
+    <div class="st"><b>Snapshots</b>Cálculos guardados en Supabase, al día</div>
+    <div class="st"><b>Portal</b>GitHub Pages, acceso por rol y bitácora</div>
+  </div>
+  <div class="cases" id="cases"></div>
+  <p class="note">Sin datos, nombres de clientes ni cifras internas de la empresa.</p>
+</div></section>
+
+<section class="band quiz"><div class="wrap">
+  <div class="sec-h"><h2>Cómo trabajo</h2><p class="lead">Desarrollo con IA (Claude) por práctico, no por necesidad: yo defino la regla de negocio, valido el resultado y no apruebo la primera versión de nada. Le pedí a Claude que anotara lo que ha observado trabajando conmigo:</p></div>
+  <div class="obs" id="obs"></div>
+</div></section>
+
+<section class="band"><div class="wrap cv">
+  <div>
+    <h2>Experiencia</h2>
+    <div class="jobs" id="jobs"></div>
+  </div>
+  <aside class="side">
+    <h2 style="font-size:26px">Formación</h2>
+    <h3>Educación</h3>
+    <div class="edu"><b>Licenciatura en Administración</b><br>Titulación por experiencia laboral (CENEVAL): 1.ª etapa acreditada, 2.ª en proceso</div>
+    <p class="meta">Ciencias Computacionales, UANL: estudios parciales</p>
+    <h3>Herramientas</h3>
+    <div class="chips"><span>Excel avanzado</span><span>Access avanzado</span><span>SAP SD · MM</span><span>SAP BW/BEx</span><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Supabase</span><span>GitHub Pages</span><span>Claude (IA)</span></div>
+    <h3>Formación complementaria</h3>
+    <ul>
+      <li>Power BI: Intermedio y Análisis de datos</li>
+      <li>Diplomado en Estrategias de la Cadena de Suministro</li>
+      <li>Certificación como Instructor Interno</li>
+      <li>Análisis y Solución de Problemas</li>
+      <li>Comunicación Efectiva y Manejo de Conflictos</li>
+      <li>Innovación · Leadership Model Alive</li>
+    </ul>
+    <h3>Idiomas</h3>
+    <p>Español nativo · Inglés básico</p>
+    <h3>Competencias</h3>
+    <div class="chips"><span>FP&amp;A</span><span>Profit Plan</span><span>Forecast</span><span>Pricing</span><span>Costeo y costo de servir</span><span>Rentabilidad cliente/canal/SKU</span><span>S&amp;OP y CPFR</span><span>Gasto comercial</span><span>KPIs y tableros</span></div>
+  </aside>
+</div></section>
+</div>
+
+<footer class="band"><div class="wrap">
+  <h2>Platiquemos</h2>
+  <div class="contact"><a data-c="correo" href="mailto:cardejc@live.com">cardejc@live.com</a><a data-c="telefono" href="tel:+528116302000">(+52) 81 1630 2000</a><a data-c="linkedin" href="https://www.linkedin.com/in/julio-c%C3%A9sar-c-17a855a4">LinkedIn</a></div>
+</div></footer>
+
+<script>
+{
+const SB='https://ppcrlkpculkdzglcioep.supabase.co/rest/v1/cv_eventos';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwY3Jsa3BjdWxrZHpnbGNpb2VwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTM4OTksImV4cCI6MjExMjE4OTg5OX0.BY1Mw1jzrGXfHTyYMyOjwHpPLCtQSPla8WpnyNj2xYc';
+const REF=(new URLSearchParams(location.search).get('r')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,60)||null;
+const SES=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const DEV=matchMedia('(max-width:700px)').matches?'celular':'computadora';
+const T0=Date.now();let ULT='abrio';
+const track=(paso,detalle)=>{ULT=paso;try{fetch(SB,{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sesion:SES,ref:REF,paso,detalle:detalle?String(detalle).slice(0,120):null,dispositivo:DEV})}).catch(()=>{})}catch(e){}};
+track('abrio',document.referrer?('desde '+new URL(document.referrer).hostname):null);
+addEventListener('pagehide',()=>{const s=Math.round((Date.now()-T0)/1000);try{fetch(SB,{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({sesion:SES,ref:REF,paso:'salio',detalle:s+' s; ultimo paso: '+ULT,dispositivo:DEV})}).catch(()=>{})}catch(e){}},{once:true});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ shield:'<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8 12l3 3 5-6"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ truck:'<path d="M2 6h11v10H2zM13 10h5l3 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+
+const lipu=[
+ ['clock','Seguimiento','Reporte con una semana de atraso','Alerta al día siguiente'],
+ ['db','Historial','Ventanas cortas','Historia completa'],
+ ['grid','Acceso','Tableros sueltos','Un portal, vista por rol'],
+ ['lock','Calidad de datos','Revisión a ojo','Candados en cada carga']
+];
+$('#lipu').innerHTML=lipu.map(r=>`<div class="ba"><div class="ic">${svg(r[0])}</div><div class="k">${r[1]}</div><div class="v"><span class="was">${r[2]}</span><span class="now">${r[3]}</span></div></div>`).join('');
+
+const career=[
+ {f:1997,t:1999,n:'Distribución',full:'Distribución y Control de Almacén',c:'#7a8c8e'},
+ {f:1999,t:2003,n:'Clientes especiales',full:'Administrador de Clientes Especiales (CPFR)',c:'#4f8f96'},
+ {f:2003,t:2006,n:'Precios',full:'Analista de Información y Control de Precios',c:'#a8123f'},
+ {f:2006,t:2019,n:'Financial Analyst Senior',full:'Financial Analyst Senior: Profit Plan y forecast',c:'#0d7680'},
+ {f:2019,t:2026.3,n:'Consultor Excel y KPIs',full:'Consultor independiente en Excel y KPIs',c:'#c58a12'},
+ {f:2026.3,t:2026.95,n:'Lipu',full:'Analista de Información, Lipu by Traxión',c:'#0b4a52'}
+];
+const span=2026.95-1997;
+$('#rib').innerHTML=career.map(s=>`<div class="seg" style="background:${s.c};flex:${Math.max((s.t-s.f)/span,.025)}"><span>${s.n}</span></div>`).join('');
+$('#ticks').innerHTML=[1997,2003,2006,2019,2026.95].map(y=>`<span style="left:${(y-1997)/span*100}%">${Math.floor(y)}</span>`).join('');
+$('#ribkey').innerHTML=career.map(s=>`<div class="rk"><i style="background:${s.c}"></i><div><b>${s.full}</b><span class="meta">${s.f===2026.3?'abr 2026':Math.floor(s.f)} – ${s.t>2026.5?'actual':Math.floor(s.t)}${s.f<2019?' · Whirlpool México':''}</span></div></div>`).join('');
+
+const res=[
+ {big:'–75%',l:'Variación del forecast de ventas',b:5.6,a:1.4,max:6,f:v=>v.toFixed(1)+'%'},
+ {big:'–97%',l:'Refacturaciones por diferencia de precio',b:100,a:3,max:100,f:v=>String(v)},
+ {big:'–60%',l:'Tiempo de cálculo del costeo',b:5,a:2,max:5,f:v=>v+' días'},
+ {big:'+75%',l:'Precisión del costeo con herramienta propia',b:null}
+];
+const pos=(v,m)=>5+(v/m)*90;
+$('#dumb').innerHTML=res.map((r,i)=>`<div class="rc"><div class="big">${r.big}</div><div class="lab">${r.l}</div>${r.b==null?'<small>Herramienta de costeo propia, base del Profit Plan anual.</small>':`<div class="track" data-i="${i}"><div class="rail"></div><div class="fill" style="left:${pos(r.b,r.max)}%;width:0"></div><div class="dot b" style="left:${pos(r.b,r.max)}%"><span>${r.f(r.b)}</span></div><div class="dot a" style="left:${pos(r.b,r.max)}%"><span>${r.f(r.a)}</span></div></div>`}</div>`).join('');
+const animate=()=>document.querySelectorAll('.track').forEach(t=>{const r=res[t.dataset.i],pb=pos(r.b,r.max),pa=pos(r.a,r.max);t.querySelector('.dot.a').style.left=pa+'%';const f=t.querySelector('.fill');f.style.left=pa+'%';f.style.width=(pb-pa)+'%'});
+setTimeout(animate,400);
+
+const Q=[
+ {id:'lugar',t:'¿Dónde es el puesto?',o:[
+  ['Monterrey o área metropolitana','Vivo en Monterrey: San Pedro, Santa Catarina, Apodaca, Escobedo, Guadalupe o San Nicolás me quedan bien, presencial o híbrido.',1],
+  ['Remoto en México','Trabajo remoto sin problema; hoy desarrollo y publico tableros a distancia.',1],
+  ['Otra ciudad, presencial','Por ahora no puedo reubicarme fuera de Monterrey.',0]]},
+ {id:'sueldo',t:'¿Rango de sueldo mensual bruto?',o:[
+  ['Menos de $31,000','Por debajo de $31,000 no coincidimos.',0],
+  ['$31,000 a $44,000','Está dentro de lo que considero; lo platicamos junto con el paquete completo.',1],
+  ['$45,000 o más','Coincide con mi expectativa.',1]]},
+ {id:'ingles',t:'¿Qué nivel de inglés pide?',o:[
+  ['No lo pide','Perfecto.',1],
+  ['Deseable','Mi inglés es básico. En 22 años operé SAP, reportes y BEx en inglés sin que fuera un freno.',1],
+  ['Intermedio o avanzado indispensable','Mi inglés es básico: leo reportes y sistemas en inglés, pero no sostengo conversación diaria. Si el día a día es en español, no pesa; si es con equipos en inglés, mejor no avanzar.',2]]},
+ {id:'titulo',t:'¿Qué escolaridad pide?',o:[
+  ['Licenciatura o experiencia equivalente','Tengo 22 años de experiencia en el área y estoy titulándome en Administración por experiencia laboral ante CENEVAL.',1],
+  ['Licenciatura titulada indispensable','Licenciatura en Administración por experiencia laboral (CENEVAL): 1.ª etapa acreditada, 2.ª en proceso. El título está en camino y se puede comprobar el avance.',2]]},
+ {id:'exp',t:'¿Cuántos años de experiencia pide, y en qué?',sel:true}
+];
+const AREAS={'Pricing / precios':16,'FP&A / planeación financiera':13,'S&OP / planeación de la demanda':17,'BI / análisis de información':7};
+const AREANOTE={'Pricing / precios':'3 años dedicado a control de precios y 13 más fijando incrementos por SKU y cliente dentro de FP&A.','FP&A / planeación financiera':'13 años a cargo del Profit Plan y el forecast trimestral y mensual.','S&OP / planeación de la demanda':'4 años con inventario colaborativo tipo CPFR y 13 con el forecast de ventas y el equipo núcleo de S&OP.','BI / análisis de información':'Infocubos SAP BW en Whirlpool, consultoría en Excel y KPIs desde 2019 y hoy la plataforma de Lipu.'};
+const A={};
+const cls=x=>x===0?'no':x===2?'mid':'';
+
+function render(){
+ $('#qs').innerHTML=Q.map((q,qi)=>{
+  if(q.sel){const a=A.exp,done=a&&a.area&&a.n;return `<div class="q ${done?'done':''}"><div class="num">${qi+1}</div><h3>${q.t}</h3><div class="opts"><select class="sel" id="area" aria-label="Área"><option value="">Área</option>${Object.keys(AREAS).map(k=>`<option ${a&&a.area===k?'selected':''}>${esc(k)}</option>`).join('')}</select><select class="sel" id="anios" aria-label="Años que pide"><option value="">Años que pide</option>${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}" ${a&&a.n==n?'selected':''}>${n}${n===10?' o más':''} años</option>`).join('')}</select></div>${done?ansExp(a):''}</div>`}
+  const pick=A[q.id];
+  return `<div class="q ${pick!=null?'done':''}"><div class="num">${qi+1}</div><h3>${q.t}</h3><div class="opts">${q.o.map((o,i)=>`<button type="button" class="opt" data-q="${q.id}" data-i="${i}" aria-pressed="${pick===i}">${esc(o[0])}</button>`).join('')}</div>${pick!=null?`<div class="ans ${cls(q.o[pick][2])}">${esc(q.o[pick][1])}</div>`:''}</div>`}).join('');
+ const n=['lugar','sueldo','ingles','titulo'].filter(k=>A[k]!=null).length+(A.exp&&A.exp.area&&A.exp.n?1:0);
+ $('#prog').textContent=n+' de 5';
+ $('#pbar').style.width=(n/5*100)+'%';
+ verdict(n);
+}
+function ansExp(a){
+ const mine=AREAS[a.area],req=+a.n,ok=mine>=req*0.8;
+ return `<div class="ans ${ok?'':'no'}">${ok?'Cubre el requisito':'Queda corto'} (piden ${req}; tengo unos ${mine} relacionados). ${esc(AREANOTE[a.area])}</div>`;
+}
+function verdict(n){
+ const out=Q.filter(q=>!q.sel&&A[q.id]!=null&&q.o[A[q.id]][2]===0).map(q=>q.id==='lugar'?'ubicación':'sueldo');
+ const v=$('#verdict');
+ const key=out.length?'no coincide: '+out.join(', '):(n===5?'coincide':'');
+ if(key&&key!==window.__lastV){window.__lastV=key;track('veredicto',key)}
+ if(out.length){v.innerHTML=`<div class="verdict out reveal"><h3>Gracias por su tiempo</h3><p>Por ahora parece que no coincidimos en ${out.join(' y ')}. Si las condiciones cambian, con gusto platicamos.</p><div><button class="btn ghost" type="button" data-show>Aun así, ver el perfil completo</button></div></div>`;return}
+ if(n<5){v.innerHTML='';return}
+ const soft=['ingles','titulo'].filter(k=>Q.find(q=>q.id===k).o[A[k]][2]===2);
+ v.innerHTML=`<div class="verdict reveal"><h3>${soft.length?'Coincidimos en lo esencial':'Coincidimos'}</h3><p>${soft.length?'Hay '+(soft.length===2?'dos puntos':'un punto')+' a platicar ('+soft.map(k=>k==='ingles'?'inglés':'título').join(' y ')+'), y la experiencia cubre el resto.':'Cumplo lo que pide el puesto.'} Abajo está mi perfil completo.</p><div><button class="btn" type="button" data-show>Ver perfil completo</button></div></div>`;
+ show(false);
+}
+function show(scroll){$('#perfil').hidden=false;if(scroll)$('#perfil').scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(b){A[b.dataset.q]=+b.dataset.i;track('respuesta',b.dataset.q+': '+b.textContent);render();return}
+ if(e.target.closest('#reto')){$('#encaje').hidden=false;track('clic_30s');$('#encaje').scrollIntoView({behavior:'smooth'});return}
+ const c=e.target.closest('[data-c]');if(c){track('contacto',c.dataset.c);return}
+ if(e.target.closest('[data-show]')||e.target.closest('#skip')){track('ver_perfil',e.target.closest('#skip')?'sin contestar':'desde veredicto');show(true)}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='area'||e.target.id==='anios'){A.exp={area:$('#area').value,n:$('#anios').value};if(A.exp.area&&A.exp.n)track('respuesta','exp: '+A.exp.area+' '+A.exp.n+' años');render()}
+});
+render();
+
+const cases=[
+ {i:'shield',c:'#a8123f',t:'Score operativo reconstruido',tag:'Seguridad',p:'El reporte oficial de desempeño de operadores llegaba con una semana de retraso.',h:'Lo reconstruí desde cero por ingeniería inversa y lo validé contra el reporte oficial antes de usarlo.',e:'Semáforo de alerta con un día de desfase, para actuar antes y no después.'},
+ {i:'db',c:'#0d7680',t:'Migración a historial completo',tag:'Datos',p:'Los tableros solo veían ventanas cortas por límites de almacenamiento.',h:'Moví los cálculos a bases Access con todo el historial y guardé solo los resultados en la nube.',e:'Cada desarrollo pasó a producción solo tras validar diferencia cero contra la versión anterior.'},
+ {i:'user',c:'#4f8f96',t:'Expediente de operador',tag:'Riesgo',p:'La información de cada operador estaba repartida en varios reportes.',h:'Una ficha por operador y por cliente que junta seguridad, jornadas, descansos e incidentes, con ligas Oro, Plata y Bronce.',e:'Roles de acceso, bitácora de cada cambio y seguimiento de acciones correctivas.'},
+ {i:'truck',c:'#c58a12',t:'Simulador de unidades disponibles',tag:'Ingresos',p:'Una unidad parada no genera beneficio.',h:'Un simulador que cruza la carta operativa con la operación real para encontrar unidades libres por zona y horario.',e:'Base para ofrecer servicios adicionales con unidades que hoy no se usan.'},
+ {i:'grid',c:'#0b4a52',t:'Estándar de tableros y portal',tag:'Gestión',p:'Cada tablero se veía y se filtraba distinto.',h:'Definí el estándar de la empresa (formatos, filtros, semáforos) y un portal con una sola entrada.',e:'Cada persona ve solo lo que corresponde a su rol.'}
+];
+$('#cases').innerHTML=cases.map(c=>`<div class="case" style="--c:${c.c}"><div class="top"><div class="ci">${svg(c.i)}</div><div><div class="tag">${c.tag}</div><h3>${c.t}</h3></div></div><dl><dt>Problema</dt><dd>${c.p}</dd><dt>Qué hice</dt><dd>${c.h}</dd><dt>Estado</dt><dd>${c.e}</dd></dl></div>`).join('');
+
+const obs=[
+ ['Busca el cálculo correcto, no el que cuadra','Cuando valida contra reportes de corporativo, no ajusta reglas para que los números coincidan.'],
+ ['Todo debe ser auditable','Cada cifra con su fuente, el historial nunca se borra y cada cambio queda como candado contra errores.'],
+ ['Estandariza antes de analizar','Catálogos oficiales y un solo nombre por cliente, aunque a otras áreas les cueste ver por qué importa.'],
+ ['Exige y valida','No aprueba la primera versión de un desarrollo; revisa, corrige y pide puntos de recuperación antes de cambios grandes.'],
+ ['Piensa en el negocio','El simulador nació de una idea simple: una unidad parada no deja beneficio.'],
+ ['Prueba las ideas antes de adoptarlas','Incluso esta página: la idea se discutió por separado antes de construirla.']
+];
+$('#obs').innerHTML=obs.map(o=>`<div class="ob"><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+
+const jobs=[
+ {c:'#0b4a52',t:'Analista de Información — Lipu by Traxión',d:'Abril 2026 – actual · Monterrey',b:['Construyo la plataforma de inteligencia de negocio de la operación: desempeño de operadores, jornadas, descansos, unidades y eventos de seguridad.','Migré los tableros de Power BI a una plataforma web (Access, Supabase y GitHub Pages) para manejar el volumen y la velocidad de la información con historial completo.','Creé el estándar de tableros de la empresa: formatos, filtros, semáforos e indicadores preventivos.','Integro y estandarizo datos de varias áreas, con validaciones en cada carga y trazabilidad de cada cifra.','Desarrollo con IA (Claude) para acelerar la construcción; la definición de reglas y la validación son mías.']},
+ {c:'#c58a12',t:'Consultor independiente en Excel y KPIs',d:'2019 – 2026 · Monterrey',b:['Modelos en Excel, reportes automatizados y tableros de indicadores a la medida para clientes.']},
+ {c:'#0d7680',t:'Financial Analyst Senior – Spending Control & Forecasting — Whirlpool México',d:'2006 – 2019',b:['Responsable del costeo del Profit Plan anual, del forecast trimestral y mensual de ventas y de los indicadores de rentabilidad de Ventas y Mercadotecnia.','Reduje la variación del forecast de ventas de 5.6% a 1.4%.','Aumenté 75% la precisión del costeo con una herramienta propia y bajé el cálculo de 5 a 2 días.','Reduje 50% el esfuerzo de 30 vendedores para confirmar o ajustar su pronóstico.','Autor del reporte A3 de Margen (DCM y PM) para Dirección, Finanzas, Ventas y Mercadotecnia.','Creé la herramienta de incrementos de precio por SKU y cliente.','Diseñé el Infocubo en SAP BW/BEx, base del reporteo diario y de cierre de Finanzas.','Costeo a nivel modelo de más de 60 clientes, costo de servir y control del gasto comercial, con cero incidencias en auditorías SOX.','Reconocido 3 veces en la Junta Anual de Finanzas.','Equipo núcleo en S&OP, automatización del costeo, implementación de SAP, estrategia de canales y reducción de inventario dañado y obsoleto.']},
+ {c:'#a8123f',t:'Analista de Información y Control de Precios — Whirlpool México',d:'2003 – 2006',b:['Reduje 97% las refacturaciones por diferencias de precio.','Lideré la carga y validación de más de 90,000 registros en el módulo de precios de SAP y alineé la política comercial por canal.','Creé "El Cotizador" (precio, descuento, margen y mezcla), requisito para autorizar precios especiales.','Administré listas de precios, MAP, allowances y márgenes.']},
+ {c:'#4f8f96',t:'Administrador de Clientes Especiales — Whirlpool México',d:'1999 – 2003',b:['97% de precisión de pronóstico con un programa de inventario colaborativo tipo CPFR.','93% de pedidos en tiempo y forma para los 2 principales clientes de mayoreo.']},
+ {c:'#7a8c8e',t:'Distribución y Control de Almacén — Whirlpool México',d:'1997 – 1999',b:['Inventarios, conteos físicos y cíclicos, seguimiento de back order.']}
+];
+$('#jobs').innerHTML=jobs.map(j=>`<div class="job" style="--jc:${j.c}"><h3>${esc(j.t)}</h3><div class="d">${esc(j.d)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+
+</body>
+</html>
