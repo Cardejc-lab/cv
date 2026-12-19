@@ -43,6 +43,8 @@ p{margin:0 0 12px}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none}
+.btn.soft{background:#f3b27a;border:1px solid #f3b27a;color:#2b1a0b;box-shadow:none}
+.btn.soft:hover{background:#f7c196}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .btn svg{width:18px;height:18px}
 .glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:22px}
@@ -170,7 +172,9 @@ footer a{color:var(--gold);font-weight:700}
     <div class="row">
       <button class="btn" id="reto" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Deme un clic: solo son 30 segundos antes de descartarme</button>
       <button class="btn ghost" id="skip" type="button">Ver perfil completo</button>
-      <a class="btn ghost" data-c="demo" href="https://cardejc-lab.github.io/cv/demo/">Ver demo de lo que construyo</a>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <a class="btn soft" data-c="demo" href="https://cardejc-lab.github.io/cv/demo/">Ver demo de lo que desarrollo</a>
     </div>
   </div>
   <div class="glass" aria-label="Antes y después en Lipu">
