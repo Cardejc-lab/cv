@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo de plataforma de operación</title>
+<meta name="claude:search" content="Demo interactiva de una plataforma de tableros para operación de transporte de personal. Con datos totalmente simulados: portal por rol, control de descansos de operadores, score semanal contra meta y simulador de unidades libres. Incluye recorrido guiado. Parecida a un centro de control o a un demo de software que da un proveedor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* IDEA centro de control sobrio: barra superior con rol, pestañas por tablero, datos inventados con semilla fija */
+:root{color-scheme:light;--bg:#f3f6f6;--paper:#fff;--ink:#14201f;--soft:#55696a;--line:#dbe4e4;--deep:#0b4a52;--teal:#0d7680;--gold:#f2b134;--good:#1f8a4c;--warn:#b57a0b;--bad:#b3261e;--tint:#e6f1f1;--ff:"Libre Franklin",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a1c;--paper:#172426;--ink:#e8f1f0;--soft:#9db3b4;--line:#2a3b3d;--deep:#0a3a40;--teal:#4cc0c9;--good:#4cc98a;--warn:#f2b134;--bad:#ff7a70;--tint:#1d3033}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a1c;--paper:#172426;--ink:#e8f1f0;--soft:#9db3b4;--line:#2a3b3d;--deep:#0a3a40;--teal:#4cc0c9;--good:#4cc98a;--warn:#f2b134;--bad:#ff7a70;--tint:#1d3033}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--ff);padding-bottom:110px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#1a1817}
+.btn:focus-visible,.tab:focus-visible,.cell:focus-visible,.sel:focus-visible,.row:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sel{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.muted{color:var(--soft)}
+.small{font-size:13px}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#f4fbfb;padding:12px max(16px,3vw)}
+.top .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.brand{font-weight:900;font-size:19px;letter-spacing:-.01em;margin-right:auto}
+.brand small{display:block;font-weight:500;font-size:12px;color:#a9d3d6;letter-spacing:0}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(242,177,52,.2);border:1px solid var(--gold);color:#ffe1a1}
+.top label{font-size:13px;color:#a9d3d6;display:flex;align-items:center;gap:8px}
+.top .sel{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+.top .sel option{color:#14201f}
+.top a{color:#ffe1a1;font-weight:700;font-size:14px}
+.tabs{background:var(--paper);border-bottom:1px solid var(--line);padding:0 max(16px,3vw)}
+.tabs .in{max-width:1200px;margin:0 auto;display:flex;gap:4px;overflow-x:auto}
+.tab{border:0;background:none;padding:14px 16px;font-weight:700;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
+.tab:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1200px;margin:0 auto;padding:22px max(16px,3vw)}
+.view{display:none;gap:18px}
+.view.on{display:grid}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-left:5px solid var(--c,var(--teal))}
+.kpi b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--soft)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;background:var(--c)}
+.pill.alto,.pill.bad{--c:var(--bad)}.pill.medio,.pill.warn{--c:var(--warn)}.pill.normal,.pill.good{--c:var(--good)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pc{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;cursor:pointer;border-top:5px solid var(--teal)}
+.pc:hover{border-color:var(--teal)}
+.pc.lock{opacity:.5;cursor:not-allowed;border-top-color:var(--line)}
+.pc.soon{opacity:.45;cursor:default;border-top-style:dashed}
+.pc h3{display:flex;justify-content:space-between;gap:8px}
+.note{font-size:13px;color:var(--soft)}
+</style>
+<header class="top"><div class="in">
+  <div class="brand">Centro de operación<small>Plataforma de tableros · demo</small></div>
+  <span class="badge">Datos simulados</span>
+  <label>Ver como <select class="sel" id="role" aria-label="Rol"></select></label>
+  <button class="btn pri" id="tourbtn" type="button">Recorrido guiado</button>
+  <a href="https://cardejc-lab.github.io/cv/">Volver al CV</a>
+</div></header>
+<nav class="tabs"><div class="in" id="tabs" role="tablist"></div></nav>
+
+<main>
+<section class="view on" id="v-portal">
+  <div class="head"><div><h2>Portal</h2><p class="muted" id="p-sub"></p></div></div>
+  <div class="kpis" id="p-kpis"></div>
+  <div class="cards" id="p-cards"></div>
+  <p class="note">Todo lo que ves en esta demo está inventado: personas, plantas, unidades y cifras. Los códigos de operador no corresponden a nadie.</p>
+</section>
+
+<style>
+.dgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.dgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.tscroll{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{position:sticky;top:0;background:var(--tint);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);padding:9px 12px;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--tint)}
+tr.row[aria-selected=true] td{background:color-mix(in srgb,var(--gold) 22%,var(--paper))}
+.dbar{display:inline-block;vertical-align:middle;height:8px;border-radius:4px;background:var(--c);margin-right:8px}
+.hist{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:10px 0 4px}
+.hist i{height:26px;border-radius:5px;background:var(--bad)}
+.hist i.r{background:var(--good)}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.cand b{font-size:15px}
+.cand .pc2{grid-row:span 2;align-self:center;font-weight:900;font-size:22px;color:var(--teal)}
+.sug{display:inline-block;font-size:11px;font-weight:800;background:var(--gold);color:#1a1817;border-radius:6px;padding:1px 7px;margin-left:6px}
+</style>
+<section class="view" id="v-desc">
+  <div class="head"><div><h2>Descansos y horas manejadas</h2><p class="muted">Semáforo por días sin descanso. Elige un operador para ver su historial y candidatos de relevo.</p></div>
+    <div class="filters">
+      <select class="sel" id="d-pl" aria-label="Planta"></select>
+      <select class="sel" id="d-nv" aria-label="Nivel"><option value="todos">Todos los niveles</option><option value="alto">Alto</option><option value="medio">Medio</option><option value="normal">Normal</option></select>
+      <input class="sel" id="d-q" type="search" placeholder="Buscar operador" aria-label="Buscar operador">
+    </div></div>
+  <div class="kpis" id="d-kpis"></div>
+  <div class="dgrid">
+    <div class="card"><div class="tscroll"><table><thead><tr><th>Operador</th><th>Planta</th><th>Días sin descanso</th><th>Horas hoy</th><th>Somnolencia</th><th>Nivel</th></tr></thead><tbody id="d-rows"></tbody></table></div></div>
+    <div class="card" id="d-det"></div>
+  </div>
+  <p class="note">Reglas de ejemplo: Alto desde 8 días, Medio de 5 a 7. Los umbrales y el puntaje de somnolencia son ilustrativos.</p>
+</section>
+
+<style>
+.sgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.sgrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+svg.ch{width:100%;height:auto;display:block}
+.ch text{font:12px var(--ff);fill:var(--soft)}
+.ch .grid{stroke:var(--line);stroke-width:1}
+.ch .meta{stroke:var(--gold);stroke-width:2;stroke-dasharray:6 5}
+.ch .ln{fill:none;stroke:var(--teal);stroke-width:3}
+.ch .ar{fill:var(--teal);opacity:.1}
+.ch .pt{fill:var(--paper);stroke:var(--teal);stroke-width:3;cursor:pointer}
+.ch .pt.low{stroke:var(--bad)}
+.ch .pt.on{fill:var(--gold);stroke:var(--ink)}
+.ch .hit{fill:transparent;cursor:pointer}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:4px 10px;align-items:center;margin:8px 0;font-size:14px}
+.ev .b{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.ev .b i{display:block;height:100%;background:var(--teal)}
+.read{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--tint);border-left:4px solid var(--gold)}
+.rk{display:grid;grid-template-columns:26px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:7px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.rk .n{font-weight:900;color:var(--soft)}
+.rk .b{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.rk .b i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
+</style>
+<section class="view" id="v-score">
+  <div class="head"><div><h2>Score semanal contra meta</h2><p class="muted">Toca una semana de la línea para abrir sus eventos y una lectura.</p></div>
+    <div class="filters"><select class="sel" id="s-pl" aria-label="Planta"></select></div></div>
+  <div class="sgrid">
+    <div class="card"><svg class="ch" id="s-ch" viewBox="0 0 720 270" role="img" aria-label="Score semanal contra meta"></svg></div>
+    <div class="card" id="s-det"></div>
+  </div>
+  <div class="card"><h3>Posición de plantas en la semana elegida</h3><div id="s-rank" style="margin-top:8px"></div></div>
+  <p class="note">Semanas y eventos simulados. Meta de ejemplo: 90 puntos.</p>
+</section>
+
+<style>
+.sim-top{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.heat{overflow-x:auto}
+.hgrid{display:grid;grid-template-columns:44px repeat(24,minmax(24px,1fr));gap:2px;min-width:680px}
+.hgrid .hl{font-size:11px;color:var(--soft);text-align:center;align-self:center}
+.cell{border:0;border-radius:4px;min-height:28px;font-size:11px;font-weight:700;cursor:pointer;background:color-mix(in srgb,var(--teal) calc(var(--v)*1%),var(--paper));color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.cell.w{box-shadow:inset 0 0 0 2px var(--gold),0 0 0 1px var(--gold)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctrl label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.sel.num{width:96px}
+tr.pick td{background:color-mix(in srgb,var(--gold) 22%,var(--paper))}
+</style>
+<section class="view" id="v-sim">
+  <div class="head"><div><h2>Simulador de unidades disponibles</h2><p class="muted">Cruza lo vendido con la operación real para encontrar unidades libres y estimar ingreso adicional.</p></div></div>
+  <div class="card"><div class="ctrl">
+    <label>Día<select class="sel" id="m-d"></select></label>
+    <label>Inicio<select class="sel" id="m-h"></select></label>
+    <label>Duración<select class="sel" id="m-du"></select></label>
+    <label>Zona<select class="sel" id="m-z"></select></label>
+    <label>Tipo<select class="sel" id="m-t"></select></label>
+    <label>Servicios al mes<input class="sel num" id="m-v" type="number" min="1" max="30" value="4"></label>
+  </div></div>
+  <div class="kpis" id="m-kpis"></div>
+  <div class="card heat"><h3>Unidades libres por día y hora</h3><p class="note" style="margin:4px 0 10px">Toca una celda para mover la ventana. El marco dorado es la ventana elegida.</p><div class="hgrid" id="m-heat"></div></div>
+  <div class="card"><h3>Unidades libres en la ventana</h3><div class="tscroll" style="margin-top:10px"><table><thead><tr><th>Comprometer</th><th>Unidad</th><th>Tipo</th><th>Zona</th><th>Planta</th><th>Ingreso por servicio</th></tr></thead><tbody id="m-rows"></tbody></table></div></div>
+  <p class="note">Tarifas por hora y patrones de uso inventados: Van $420, Autobús $780.</p>
+</section>
+</main>
+
+<style>
+.cap{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--deep);color:#f4fbfb;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:20;display:grid;gap:10px}
+.cap[hidden]{display:none}
+.cap .st{font-size:12px;font-weight:700;color:#a9d3d6}
+.cap p{font-size:16px;font-weight:600}
+.cap .bt{display:flex;flex-wrap:wrap;gap:8px}
+.cap .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff;min-height:36px;padding:5px 12px}
+.cap .btn.pri{background:var(--gold);color:#1a1817;border-color:var(--gold)}
+.cap a{color:#ffe1a1;font-weight:700}
+</style>
+<div class="cap" id="cap" hidden role="status" aria-live="polite">
+  <div class="st" id="cap-st"></div><p id="cap-tx"></p>
+  <div class="bt"><button class="btn" id="cap-b" type="button">Atrás</button><button class="btn pri" id="cap-n" type="button">Siguiente</button><button class="btn" id="cap-a" type="button">Reproducir solo</button><button class="btn" id="cap-x" type="button">Salir</button></div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MXN=n=>'$'+Math.round(n).toLocaleString('es-MX');
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20261219),ri=(a,b)=>Math.floor(R()*(b-a+1))+a;
+
+/* ---------- datos simulados ---------- */
+const PL=['Planta A','Planta B','Planta C','Planta D','Planta E','Planta F'];
+const ROLES={dir:{n:'Dirección',pl:PL,ver:['desc','score','sim']},seg:{n:'Seguridad',pl:PL,ver:['desc','score']},coo:{n:'Coordinador',pl:['Planta A','Planta B'],ver:['desc','score','sim']},con:{n:'Consulta',pl:PL,ver:['score']}};
+const VIEWS={portal:'Portal',desc:'Descansos',score:'Score semanal',sim:'Simulador de unidades'};
+const nivel=d=>d>=8?'alto':d>=5?'medio':'normal';
+const OPS=[];
+for(let i=1;i<=72;i++){
+  const pi=Math.min(5,Math.floor(R()*6.4)),d=Math.floor(Math.pow(R(),2.6)*12),h=ri(0,11);
+  const s=Math.max(5,Math.min(98,Math.round(18+d*5.5+ri(-10,16))));
+  const hist=[];for(let k=0;k<14;k++){const ago=13-k;hist.push(ago<d?1:ago===d?0:(R()<.72?1:0))}
+  OPS.push({id:'OP-'+(100+i),pl:PL[pi],co:'Coord. '+(pi%4+1),d,h,s,hist,nv:nivel(d)});
+}
+const SEM=Array.from({length:12},(_,i)=>'S'+(40+i)),META=90;
+const TIPOS_EV=['Frenado brusco','Exceso de velocidad','Distracción','Sin cinturón','Cambio de carril sin señal','Fatiga'];
+const SC={},EV={};
+PL.forEach((p,pi)=>{
+  let v=86+R()*5;SC[p]=SEM.map((_,i)=>{v+=(R()-.5)*3.2+(i===7&&pi%2===0?-3.5:0)+(i>8?.6:0);v=Math.max(76,Math.min(97,v));return+v.toFixed(1)});
+  const w=TIPOS_EV.map(()=>.4+R());const sw=w.reduce((a,b)=>a+b);
+  EV[p]=SEM.map((_,i)=>{const tot=Math.max(4,Math.round((100-SC[p][i])*3.2+ri(-3,3)));return w.map(x=>Math.max(0,Math.round(tot*x/sw*(.8+R()*.4))))});
+});
+const ZONAS=['Norte','Sur','Centro','Oriente'],DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const TIPOS=[{n:'Van 15 pax',t:420},{n:'Autobús 40 pax',t:780}];
+const PATS=[[[5,9],[13,17]],[[6,10],[14,18],[22,24]],[[5,9]],[[13,17],[21,23]],[[6,10],[14,18]],[[5,9],[13,17],[21,24]]];
+const UN=[];
+for(let i=1;i<=40;i++){
+  const pat=PATS[ri(0,PATS.length-1)];
+  const busy=DIAS.map((_,d)=>{const a=new Array(24).fill(0);if(R()<(d<5?.95:d===5?.5:.15))pat.forEach(([s,e])=>{const j=ri(-1,1);for(let h=s+j;h<e+j;h++)if(h>=0&&h<24)a[h]=1});return a});
+  UN.push({id:'U-'+String(i).padStart(2,'0'),pl:PL[i%6],tipo:R()<.35?1:0,zona:ZONAS[i%4],busy});
+}
+
+/* ---------- estado ---------- */
+const S={role:'dir',tab:'portal',d:{pl:'todas',nv:'todos',q:'',sel:null},s:{pl:'todas',w:null},m:{d:1,h:10,du:4,z:'todas',t:'todos',v:4,pick:new Set()}};
+const plR=()=>ROLES[S.role].pl;
+const can=v=>v==='portal'||ROLES[S.role].ver.includes(v);
+
+/* ---------- navegación ---------- */
+function setTab(t){S.tab=can(t)?t:'portal';render()}
+function setRole(r){S.role=r;if(!can(S.tab))S.tab='portal';if(!plR().includes(S.d.pl))S.d.pl='todas';if(!plR().includes(S.s.pl))S.s.pl='todas';render()}
+function render(){
+  $('#role').innerHTML=Object.keys(ROLES).map(k=>`<option value="${k}" ${k===S.role?'selected':''}>${ROLES[k].n}</option>`).join('');
+  $('#tabs').innerHTML=Object.keys(VIEWS).map(k=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab===k}" ${can(k)?'':'disabled title="Sin acceso para este rol"'}>${VIEWS[k]}${can(k)?'':' 🔒'}</button>`).join('');
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+S.tab));
+  if(S.tab==='portal')rPortal();if(S.tab==='desc')rDesc();if(S.tab==='score')rScore();if(S.tab==='sim')rSim();
+}
+
+/* ---------- portal ---------- */
+function opsRole(){return OPS.filter(o=>plR().includes(o.pl))}
+function scoreAvg(pls,i){return pls.reduce((a,p)=>a+SC[p][i],0)/pls.length}
+function freeUnits(d,h1,h2,units){return units.filter(u=>!u.busy[d].slice(h1,h2).some(x=>x))}
+function unitsRole(){return UN.filter(u=>plR().includes(u.pl))}
+function rPortal(){
+  const r=ROLES[S.role],ops=opsRole(),altos=ops.filter(o=>o.nv==='alto').length,sc=scoreAvg(r.pl,11),lib=freeUnits(1,8,12,unitsRole()).length;
+  $('#p-sub').textContent=`Vista de ${r.n}. Plantas visibles: ${r.pl.length===PL.length?'todas':r.pl.join(' y ')}.`;
+  $('#p-kpis').innerHTML=`<div class="kpi" style="--c:var(--bad)"><b>${altos}</b><span>Operadores en nivel alto de descanso</span></div><div class="kpi" style="--c:${sc>=META?'var(--good)':'var(--warn)'}"><b>${sc.toFixed(1)}</b><span>Score de la última semana (meta ${META})</span></div><div class="kpi"><b>${lib}</b><span>Unidades libres mañana de 08 a 12</span></div>`;
+  const C=[['desc','Descansos','¿Quién necesita relevo hoy?','Semáforo por operador, historial de 14 días y relevos sugeridos.'],['score','Score semanal','¿Vamos en meta y por qué se movió?','Línea contra meta con eventos y lectura por semana.'],['sim','Simulador de unidades','¿Qué unidades libres puedo vender?','Ventanas libres e ingreso adicional estimado.']];
+  $('#p-cards').innerHTML=C.map(c=>can(c[0])?`<button class="pc" data-tab="${c[0]}" type="button"><h3>${c[1]}<span class="pill good">Con acceso</span></h3><b>${c[2]}</b><span class="muted small">${c[3]}</span></button>`:`<div class="pc lock"><h3>${c[1]}<span>🔒</span></h3><b>${c[2]}</b><span class="muted small">Sin acceso para el rol ${r.n}.</span></div>`).join('')+`<div class="pc soon"><h3>Expediente de operador<span class="small muted">En construcción</span></h3><b>Ficha completa por operador</b><span class="muted small">No incluido en esta demo.</span></div>`;
+}
+
+/* ---------- descansos ---------- */
+function rDesc(){
+  const pls=plR();
+  $('#d-pl').innerHTML=`<option value="todas">${pls.length===PL.length?'Todas las plantas':'Mis plantas'}</option>`+pls.map(p=>`<option ${S.d.pl===p?'selected':''}>${p}</option>`).join('');
+  $('#d-nv').value=S.d.nv;if(document.activeElement!==$('#d-q'))$('#d-q').value=S.d.q;
+  const base=opsRole().filter(o=>S.d.pl==='todas'||o.pl===S.d.pl);
+  const rows=base.filter(o=>(S.d.nv==='todos'||o.nv===S.d.nv)&&o.id.toLowerCase().includes(S.d.q.toLowerCase())).sort((a,b)=>b.d-a.d||b.s-a.s);
+  const cnt=n=>base.filter(o=>o.nv===n).length;
+  $('#d-kpis').innerHTML=`<div class="kpi" style="--c:var(--bad)"><b>${cnt('alto')}</b><span>Nivel alto (8 días o más)</span></div><div class="kpi" style="--c:var(--warn)"><b>${cnt('medio')}</b><span>Nivel medio (5 a 7)</span></div><div class="kpi" style="--c:var(--good)"><b>${cnt('normal')}</b><span>Nivel normal</span></div><div class="kpi"><b>${base.length}</b><span>Operadores en la vista</span></div>`;
+  if(!S.d.sel||!base.find(o=>o.id===S.d.sel))S.d.sel=(base.slice().sort((a,b)=>b.d-a.d||b.s-a.s)[0]||{}).id||null;
+  const col=n=>n==='alto'?'var(--bad)':n==='medio'?'var(--warn)':'var(--good)';
+  $('#d-rows').innerHTML=rows.map(o=>`<tr class="row" tabindex="0" data-op="${o.id}" aria-selected="${o.id===S.d.sel}"><td><b>${o.id}</b></td><td>${o.pl}</td><td><i class="dbar" style="--c:${col(o.nv)};width:${o.d*8}px"></i>${o.d}</td><td>${o.h} h</td><td>${o.s}</td><td><span class="pill ${o.nv}">${o.nv[0].toUpperCase()+o.nv.slice(1)}</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Sin resultados con estos filtros.</td></tr>';
+  const o=OPS.find(x=>x.id===S.d.sel);
+  if(!o){$('#d-det').innerHTML='<p class="muted">Elige un operador.</p>';return}
+  let cand='';
+  if(o.nv==='normal')cand='<p class="muted" style="margin-top:12px">No requiere relevo por ahora.</p>';
+  else{
+    const cs=OPS.filter(x=>x.pl===o.pl&&x.id!==o.id&&x.d<=3&&x.s<55).map(x=>({x,c:Math.round(Math.max(40,Math.min(98,96-x.d*7-x.s*.25+(x.co===o.co?6:0))))})).sort((a,b)=>b.c-a.c).slice(0,3);
+    cand=`<h3 style="margin-top:16px">Relevos sugeridos en ${o.pl}</h3>`+(cs.length?cs.map((c,i)=>`<div class="cand"><b>${c.x.id}${i===0?'<span class="sug">Sugerido</span>':''}</b><span class="pc2">${c.c}%</span><span class="muted small">${c.x.d} días sin descanso · somnolencia ${c.x.s} · ${c.x.co}</span></div>`).join(''):'<p class="muted">No hay candidatos en la planta; se buscaría en otra.</p>');
+  }
+  $('#d-det').innerHTML=`<h3>${o.id} <span class="pill ${o.nv}">${o.nv[0].toUpperCase()+o.nv.slice(1)}</span></h3><p class="muted small">${o.pl} · ${o.co} · ${o.d} días sin descanso · ${o.h} h hoy</p><div class="hist" aria-label="Últimos 14 días">${o.hist.map(x=>`<i class="${x?'':'r'}" title="${x?'Manejo':'Descanso'}"></i>`).join('')}</div><p class="note">Últimos 14 días: rojo manejo, verde descanso. Hoy a la derecha.</p>${cand}<p class="note" style="margin-top:12px">La sugerencia es una propuesta; el coordinador la confirma.</p>`;
+}
+
+/* ---------- score ---------- */
+function selPls(){return S.s.pl==='todas'?plR():[S.s.pl]}
+function serie(){const p=selPls();return SEM.map((_,i)=>+(scoreAvg(p,i)).toFixed(1))}
+function evWeek(i){const p=selPls(),t=TIPOS_EV.map((_,k)=>p.reduce((a,x)=>a+EV[x][i][k],0));return t}
+function rScore(){
+  const pls=plR();
+  $('#s-pl').innerHTML=`<option value="todas">${pls.length===PL.length?'Todas las plantas':'Mis plantas'}</option>`+pls.map(p=>`<option ${S.s.pl===p?'selected':''}>${p}</option>`).join('');
+  const v=serie();if(S.s.w==null||S.s.w>11)S.s.w=v.indexOf(Math.min(...v));
+  const W=720,H=270,L=40,Rr=16,T=16,B=30,mn=Math.floor(Math.min(...v,META)-2),mx=100;
+  const x=i=>L+i*(W-L-Rr)/(v.length-1),y=n=>T+(mx-n)/(mx-mn)*(H-T-B);
+  let g='';for(let k=Math.ceil(mn/5)*5;k<=100;k+=5)g+=`<line class="grid" x1="${L}" x2="${W-Rr}" y1="${y(k)}" y2="${y(k)}"/><text x="${L-8}" y="${y(k)+4}" text-anchor="end">${k}</text>`;
+  const pts=v.map((n,i)=>`${x(i)},${y(n)}`).join(' ');
+  $('#s-ch').innerHTML=g+`<line class="meta" x1="${L}" x2="${W-Rr}" y1="${y(META)}" y2="${y(META)}"/><text x="${W-Rr}" y="${y(META)-6}" text-anchor="end" style="fill:var(--warn);font-weight:700">Meta ${META}</text><polygon class="ar" points="${x(0)},${y(mn)} ${pts} ${x(v.length-1)},${y(mn)}"/><polyline class="ln" points="${pts}"/>`+v.map((n,i)=>`<circle class="pt ${n<META?'low':''} ${i===S.s.w?'on':''}" cx="${x(i)}" cy="${y(n)}" r="${i===S.s.w?9:6}"/><circle class="hit" data-w="${i}" cx="${x(i)}" cy="${y(n)}" r="16"/><text x="${x(i)}" y="${H-8}" text-anchor="middle" ${i===S.s.w?'style="font-weight:800;fill:var(--ink)"':''}>${SEM[i]}</text>`).join('')+`<text x="${x(S.s.w)}" y="${y(v[S.s.w])-16}" text-anchor="middle" style="font-weight:800;fill:var(--ink)">${v[S.s.w]}</text>`;
+  const i=S.s.w,sc=v[i],ev=evWeek(i),tot=ev.reduce((a,b)=>a+b,0),top=ev.indexOf(Math.max(...ev)),dl=i>0?+(sc-v[i-1]).toFixed(1):null;
+  const ops=OPS.filter(o=>selPls().includes(o.pl)).map(o=>({o,k:(parseInt(o.id.slice(3))*7919+i*104729)%97})).sort((a,b)=>b.k-a.k).slice(0,3);
+  const lect=`El score de ${SEM[i]} es ${sc}, ${sc>=META?'por encima de la meta':'a '+(META-sc).toFixed(1)+' puntos de la meta'}${dl==null?'':(dl<0?' y cayó '+Math.abs(dl)+' contra la semana previa':' y subió '+dl+' contra la semana previa')}. ${TIPOS_EV[top]} concentra ${Math.round(ev[top]/tot*100)}% de los ${tot} eventos${sc<META?', así que ahí conviene empezar la revisión.':'.'}`;
+  $('#s-det').innerHTML=`<h3>${SEM[i]} · ${S.s.pl==='todas'?'vista completa':S.s.pl}</h3><p class="muted small">${tot} eventos de manejo</p>`+TIPOS_EV.map((t,k)=>`<div class="ev"><span>${t}</span><b style="text-align:right">${ev[k]}</b><div class="b"><i style="width:${ev[k]/Math.max(...ev,1)*100}%"></i></div></div>`).join('')+`<div class="read"><b>Lectura.</b> ${lect}</div><p class="note" style="margin-top:10px">Operadores con más eventos: ${ops.map(a=>a.o.id).join(', ')}.</p>`;
+  const rk=PL.filter(p=>pls.includes(p)).map(p=>({p,n:SC[p][i]})).sort((a,b)=>b.n-a.n);
+  $('#s-rank').innerHTML=rk.map((r,j)=>`<div class="rk"><span class="n">${j+1}</span><div><div style="font-weight:600">${r.p}</div><div class="b" style="--c:${r.n>=META?'var(--good)':'var(--warn)'}"><i style="width:${(r.n-70)/30*100}%"></i></div></div><b>${r.n}</b></div>`).join('');
+}
+
+/* ---------- simulador ---------- */
+function rSim(){
+  const m=S.m;
+  const fill=(id,arr,val)=>{const e=$(id);if(e.dataset.f!=='1'){e.innerHTML=arr.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('');e.dataset.f='1'}e.value=val};
+  fill('#m-d',DIAS.map((d,i)=>[i,d]),m.d);fill('#m-h',Array.from({length:24},(_,h)=>[h,String(h).padStart(2,'0')+':00']),m.h);
+  fill('#m-du',[1,2,3,4,5,6,8].map(n=>[n,n+' h']),m.du);fill('#m-z',[['todas','Todas'],...ZONAS.map(z=>[z,z])],m.z);fill('#m-t',[['todos','Todos'],['0','Van 15 pax'],['1','Autobús 40 pax']],m.t);
+  const us=unitsRole().filter(u=>(m.z==='todas'||u.zona===m.z)&&(m.t==='todos'||String(u.tipo)===m.t));
+  const h2=Math.min(24,m.h+m.du),hrs=h2-m.h,libres=freeUnits(m.d,m.h,h2,us);
+  libres.forEach(u=>{});[...m.pick].forEach(id=>{if(!libres.find(u=>u.id===id))m.pick.delete(id)});
+  const ing=u=>TIPOS[u.tipo].t*hrs;
+  const pot=libres.reduce((a,u)=>a+ing(u)*m.v,0),comp=libres.filter(u=>m.pick.has(u.id)).reduce((a,u)=>a+ing(u)*m.v,0);
+  let free=0,tot=0;us.forEach(u=>{for(let d=0;d<7;d++)for(let h=5;h<23;h++){tot++;if(!u.busy[d][h])free++}});
+  $('#m-kpis').innerHTML=`<div class="kpi"><b>${libres.length}</b><span>Unidades libres de ${us.length} en la ventana</span></div><div class="kpi" style="--c:var(--gold)"><b>${MXN(pot)}</b><span>Ingreso potencial al mes con todas</span></div><div class="kpi" style="--c:var(--good)"><b>${MXN(comp)}</b><span>Ingreso de las ${[...m.pick].length} comprometidas</span></div><div class="kpi" style="--c:var(--warn)"><b>${tot?Math.round(free/tot*100):0}%</b><span>Capacidad ociosa semanal (05 a 23 h)</span></div>`;
+  const cnt=Array.from({length:7},(_,d)=>Array.from({length:24},(_,h)=>freeUnits(d,h,h+1,us).length)),mxc=Math.max(1,...cnt.flat());
+  let hh='<span></span>'+Array.from({length:24},(_,h)=>`<span class="hl">${String(h).padStart(2,'0')}</span>`).join('');
+  cnt.forEach((r,d)=>{hh+=`<span class="hl" style="text-align:left">${DIAS[d]}</span>`+r.map((n,h)=>`<button class="cell ${d===m.d&&h>=m.h&&h<h2?'w':''}" style="--v:${Math.round(n/mxc*85)}" data-d="${d}" data-h="${h}" type="button" aria-label="${DIAS[d]} ${h} horas: ${n} unidades libres">${n}</button>`).join('')});
+  $('#m-heat').innerHTML=hh;
+  $('#m-rows').innerHTML=libres.map(u=>`<tr class="${m.pick.has(u.id)?'pick':''}"><td><input type="checkbox" data-u="${u.id}" id="ck-${u.id}" ${m.pick.has(u.id)?'checked':''} aria-label="Comprometer ${u.id}"></td><td><b>${u.id}</b></td><td>${TIPOS[u.tipo].n}</td><td>${u.zona}</td><td>${u.pl}</td><td>${MXN(ing(u))}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No hay unidades libres en esta ventana. Prueba otra hora o día.</td></tr>';
+}
+
+/* ---------- recorrido guiado ---------- */
+const STEPS=[
+ {t:'Una sola entrada. Dirección ve todos los tableros de la operación.',f(){S.role='dir';S.tab='portal'}},
+ {t:'El mismo portal con otro rol: el coordinador ve solo sus plantas y los tableros que le tocan.',f(){S.role='coo';S.tab='portal'}},
+ {t:'Descansos: semáforo por operador y, al elegir uno, candidatos de relevo de su misma planta.',f(){S.role='dir';S.tab='desc';S.d={pl:'todas',nv:'alto',q:'',sel:null}}},
+ {t:'Score semanal contra meta. La semana más baja ya está abierta con sus eventos y una lectura.',f(){S.role='dir';S.tab='score';S.s={pl:'todas',w:null}}},
+ {t:'Simulador: qué unidades están libres en una ventana y cuánto ingreso adicional representan.',f(){S.role='dir';S.tab='sim';S.m.d=1;S.m.h=10;S.m.du=4;S.m.z='todas';S.m.t='todos';S.m.pick=new Set();const l=freeUnits(1,10,14,UN);l.slice(0,4).forEach(u=>S.m.pick.add(u.id))}},
+ {t:'Todo esto corre con datos inventados: no hay información de ninguna empresa. Lo construí yo y puedo adaptarlo a tu operación.',f(){S.role='dir';S.tab='portal'},end:true}
+];
+let T={i:-1,timer:null};
+function stepTo(i){
+  T.i=Math.max(0,Math.min(STEPS.length-1,i));STEPS[T.i].f();
+  if(S.d.nv!=='todos'&&S.tab!=='desc')S.d.nv='todos';
+  render();$('#cap').hidden=false;$('#cap-st').textContent=`Recorrido · paso ${T.i+1} de ${STEPS.length}`;
+  $('#cap-tx').innerHTML=esc(STEPS[T.i].t)+(STEPS[T.i].end?' <a href="https://cardejc-lab.github.io/cv/">Volver al CV</a>':'');
+  $('#cap-b').disabled=T.i===0;$('#cap-n').textContent=T.i===STEPS.length-1?'Reiniciar':'Siguiente';
+}
+function stop(){clearInterval(T.timer);T.timer=null;$('#cap-a').textContent='Reproducir solo'}
+function exitTour(){stop();T.i=-1;$('#cap').hidden=true}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;let n;
+  if(n=t.closest('[data-tab]')){if(!n.disabled){S.tab=n.dataset.tab;render()}return}
+  if(n=t.closest('tr.row')){S.d.sel=n.dataset.op;rDesc();return}
+  if(n=t.closest('[data-w]')){S.s.w=+n.dataset.w;rScore();return}
+  if(n=t.closest('.cell')){S.m.d=+n.dataset.d;S.m.h=+n.dataset.h;rSim();return}
+  if(t.closest('#tourbtn')){stepTo(0);return}
+  if(t.closest('#cap-n')){stepTo(T.i===STEPS.length-1?0:T.i+1);return}
+  if(t.closest('#cap-b')){stepTo(T.i-1);return}
+  if(t.closest('#cap-x')){exitTour();return}
+  if(t.closest('#cap-a')){if(T.timer){stop();return}$('#cap-a').textContent='Pausar';T.timer=setInterval(()=>{if(T.i>=STEPS.length-1)stop();else stepTo(T.i+1)},6500);return}
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('tr.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.d.sel=r.dataset.op;rDesc()}});
+document.addEventListener('change',e=>{
+  const i=e.target.id;
+  if(i==='role')setRole(e.target.value);
+  else if(i==='d-pl'){S.d.pl=e.target.value;rDesc()}
+  else if(i==='d-nv'){S.d.nv=e.target.value;rDesc()}
+  else if(i==='s-pl'){S.s.pl=e.target.value;S.s.w=null;rScore()}
+  else if(i==='m-d'){S.m.d=+e.target.value;rSim()}else if(i==='m-h'){S.m.h=+e.target.value;rSim()}else if(i==='m-du'){S.m.du=+e.target.value;rSim()}
+  else if(i==='m-z'){S.m.z=e.target.value;rSim()}else if(i==='m-t'){S.m.t=e.target.value;rSim()}
+  else if(i==='m-v'){S.m.v=Math.max(1,Math.min(30,+e.target.value||1));rSim()}
+  else if(e.target.dataset.u){e.target.checked?S.m.pick.add(e.target.dataset.u):S.m.pick.delete(e.target.dataset.u);rSim()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='d-q'){S.d.q=e.target.value;rDesc()}});
+render();
+})();
+</script>
+</body>
+</html>

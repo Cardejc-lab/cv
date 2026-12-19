@@ -87,6 +87,17 @@ p{margin:0 0 12px}
 .bar .t{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:6px}
 .bar .b{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bar .b i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .5s}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(8,28,32,.62)}
+.mbox{position:relative;width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--tint);border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.mbox h2{font-size:clamp(24px,4vw,30px);padding-right:36px}
+.mbox .bar{width:100%;margin:6px 0 18px}
+.mx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.nav .btn{box-shadow:none}
+.nav .btn.ghost{color:var(--ink)}
+.nav .btn:disabled{opacity:.45;cursor:not-allowed}
+#next{margin-left:auto}
+.verdict .btn{margin:6px 10px 0 0}
 .qgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.q:last-child{grid-column:1/-1}}
 .q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-content:start}
@@ -159,6 +170,7 @@ footer a{color:var(--gold);font-weight:700}
     <div class="row">
       <button class="btn" id="reto" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Deme un clic: solo son 30 segundos antes de descartarme</button>
       <button class="btn ghost" id="skip" type="button">Ver perfil completo</button>
+      <a class="btn ghost" data-c="demo" href="https://cardejc-lab.github.io/cv/demo/">Ver demo de lo que construyo</a>
     </div>
   </div>
   <div class="glass" aria-label="Antes y después en Lipu">
@@ -177,14 +189,15 @@ footer a{color:var(--gold);font-weight:700}
   <p class="note">Resultados de mi gestión en Whirlpool México. Refacturación expresada como índice: antes = 100.</p>
 </div></section>
 
-<section class="band quiz" id="encaje" hidden><div class="wrap reveal">
+<div class="modal" id="encaje" hidden role="dialog" aria-modal="true"><div class="mbox reveal"><button class="mx" id="mclose" type="button" aria-label="Cerrar">×</button>
   <div class="qhead">
     <div><h2>Gracias por los 30 segundos</h2><p class="lead" style="margin:0">Elija lo que pide el puesto. Cada respuesta es mi situación real, sin adornos; si no coincidimos, se lo digo yo.</p></div>
     <div class="bar"><div class="t"><span>Avance</span><span id="prog">0 de 5</span></div><div class="b"><i id="pbar"></i></div></div>
   </div>
-  <div class="qgrid" id="qs"></div>
+  <div id="qs"></div>
+  <div class="nav" id="nav"><button class="btn ghost" id="back" type="button">Atrás</button><button class="btn" id="next" type="button">Siguiente</button></div>
   <div id="verdict"></div>
-</div></section>
+</div></div>
 
 <div id="perfil" hidden>
 <section class="band"><div class="wrap">
@@ -197,6 +210,7 @@ footer a{color:var(--gold);font-weight:700}
   </div>
   <div class="cases" id="cases"></div>
   <p class="note">Sin datos, nombres de clientes ni cifras internas de la empresa.</p>
+  <p style="margin-top:14px"><a class="btn" data-c="demo" href="https://cardejc-lab.github.io/cv/demo/">Probar la demo con datos simulados</a></p>
 </div></section>
 
 <section class="band quiz"><div class="wrap">
@@ -317,37 +331,47 @@ const AREANOTE={'Pricing / precios':'3 años dedicado a control de precios y 13 
 const A={};
 const cls=x=>x===0?'no':x===2?'mid':'';
 
+let S=0;
+const ok=i=>{const q=Q[i];return q.sel?!!(A.exp&&A.exp.area&&A.exp.n):A[q.id]!=null};
+const hardNo=()=>Q.some(q=>!q.sel&&A[q.id]!=null&&q.o[A[q.id]][2]===0);
+const closeM=()=>{$('#encaje').hidden=true;document.body.style.overflow=''};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#encaje').hidden)closeM()});
 function render(){
- $('#qs').innerHTML=Q.map((q,qi)=>{
+ $('#qs').innerHTML=Q.map((q,qi)=>{if(qi!==S)return '';
   if(q.sel){const a=A.exp,done=a&&a.area&&a.n;return `<div class="q ${done?'done':''}"><div class="num">${qi+1}</div><h3>${q.t}</h3><div class="opts"><select class="sel" id="area" aria-label="Área"><option value="">Área</option>${Object.keys(AREAS).map(k=>`<option ${a&&a.area===k?'selected':''}>${esc(k)}</option>`).join('')}</select><select class="sel" id="anios" aria-label="Años que pide"><option value="">Años que pide</option>${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}" ${a&&a.n==n?'selected':''}>${n}${n===10?' o más':''} años</option>`).join('')}</select></div>${done?ansExp(a):''}</div>`}
   const pick=A[q.id];
   return `<div class="q ${pick!=null?'done':''}"><div class="num">${qi+1}</div><h3>${q.t}</h3><div class="opts">${q.o.map((o,i)=>`<button type="button" class="opt" data-q="${q.id}" data-i="${i}" aria-pressed="${pick===i}">${esc(o[0])}</button>`).join('')}</div>${pick!=null?`<div class="ans ${cls(q.o[pick][2])}">${esc(q.o[pick][1])}</div>`:''}</div>`}).join('');
  const n=['lugar','sueldo','ingles','titulo'].filter(k=>A[k]!=null).length+(A.exp&&A.exp.area&&A.exp.n?1:0);
  $('#prog').textContent=n+' de 5';
+ const vs=S>=Q.length;$('#qs').hidden=vs;$('#nav').hidden=vs;$('#back').hidden=S===0;const nx=$('#next');nx.disabled=!ok(Math.min(S,Q.length-1));nx.textContent=S===Q.length-1?'Ver resultado':'Siguiente';
  $('#pbar').style.width=(n/5*100)+'%';
- verdict(n);
+ verdict(n,vs);
 }
 function ansExp(a){
  const mine=AREAS[a.area],req=+a.n,ok=mine>=req*0.8;
  return `<div class="ans ${ok?'':'no'}">${ok?'Cubre el requisito':'Queda corto'} (piden ${req}; tengo unos ${mine} relacionados). ${esc(AREANOTE[a.area])}</div>`;
 }
-function verdict(n){
+function verdict(n,vs){
  const out=Q.filter(q=>!q.sel&&A[q.id]!=null&&q.o[A[q.id]][2]===0).map(q=>q.id==='lugar'?'ubicación':'sueldo');
- const v=$('#verdict');
+ const v=$('#verdict');if(!vs){v.innerHTML='';return}
  const key=out.length?'no coincide: '+out.join(', '):(n===5?'coincide':'');
  if(key&&key!==window.__lastV){window.__lastV=key;track('veredicto',key)}
- if(out.length){v.innerHTML=`<div class="verdict out reveal"><h3>Gracias por su tiempo</h3><p>Por ahora parece que no coincidimos en ${out.join(' y ')}. Si las condiciones cambian, con gusto platicamos.</p><div><button class="btn ghost" type="button" data-show>Aun así, ver el perfil completo</button></div></div>`;return}
+ if(out.length){v.innerHTML=`<div class="verdict out reveal"><h3>Gracias por su tiempo</h3><p>Por ahora parece que no coincidimos en ${out.join(' y ')}. Si las condiciones cambian, con gusto platicamos.</p><div><button class="btn ghost" type="button" data-show>Aun así, ver el perfil completo</button><button class="btn ghost" type="button" data-redo>Cambiar mis respuestas</button></div></div>`;return}
  if(n<5){v.innerHTML='';return}
  const soft=['ingles','titulo'].filter(k=>Q.find(q=>q.id===k).o[A[k]][2]===2);
- v.innerHTML=`<div class="verdict reveal"><h3>${soft.length?'Coincidimos en lo esencial':'Coincidimos'}</h3><p>${soft.length?'Hay '+(soft.length===2?'dos puntos':'un punto')+' a platicar ('+soft.map(k=>k==='ingles'?'inglés':'título').join(' y ')+'), y la experiencia cubre el resto.':'Cumplo lo que pide el puesto.'} Abajo está mi perfil completo.</p><div><button class="btn" type="button" data-show>Ver perfil completo</button></div></div>`;
+ v.innerHTML=`<div class="verdict reveal"><h3>${soft.length?'Coincidimos en lo esencial':'Coincidimos'}</h3><p>${soft.length?'Hay '+(soft.length===2?'dos puntos':'un punto')+' a platicar ('+soft.map(k=>k==='ingles'?'inglés':'título').join(' y ')+'), y la experiencia cubre el resto.':'Cumplo lo que pide el puesto.'} Abajo está mi perfil completo.</p><div><button class="btn" type="button" data-show>Ver perfil completo</button><button class="btn ghost" type="button" data-redo>Cambiar mis respuestas</button></div></div>`;
  show(false);
 }
 function show(scroll){$('#perfil').hidden=false;if(scroll)$('#perfil').scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{
  const b=e.target.closest('.opt');if(b){A[b.dataset.q]=+b.dataset.i;track('respuesta',b.dataset.q+': '+b.textContent);render();return}
- if(e.target.closest('#reto')){$('#encaje').hidden=false;track('clic_30s');$('#encaje').scrollIntoView({behavior:'smooth'});return}
+ if(e.target.closest('#reto')){S=0;render();$('#encaje').hidden=false;document.body.style.overflow='hidden';track('clic_30s');return}
+ if(e.target.id==='encaje'||e.target.closest('#mclose')){closeM();return}
+ if(e.target.closest('#next')){S=hardNo()?Q.length:S+1;render();$('.mbox').scrollTop=0;return}
+ if(e.target.closest('#back')){S=Math.max(0,S-1);render();return}
+ if(e.target.closest('[data-redo]')){S=0;render();$('.mbox').scrollTop=0;return}
  const c=e.target.closest('[data-c]');if(c){track('contacto',c.dataset.c);return}
- if(e.target.closest('[data-show]')||e.target.closest('#skip')){track('ver_perfil',e.target.closest('#skip')?'sin contestar':'desde veredicto');show(true)}
+ if(e.target.closest('[data-show]')||e.target.closest('#skip')){track('ver_perfil',e.target.closest('#skip')?'sin contestar':'desde veredicto');closeM();show(true)}
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='area'||e.target.id==='anios'){A.exp={area:$('#area').value,n:$('#anios').value};if(A.exp.area&&A.exp.n)track('respuesta','exp: '+A.exp.area+' '+A.exp.n+' años');render()}
