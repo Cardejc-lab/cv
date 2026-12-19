@@ -221,7 +221,7 @@ footer a{color:var(--gold);font-weight:700}
 </div></section>
 
 <section class="band quiz"><div class="wrap">
-  <div class="sec-h"><h2>Cómo trabajo</h2><p class="lead">Desarrollo con IA (Claude) por práctico, no por necesidad: yo defino la regla de negocio, valido el resultado y no apruebo la primera versión de nada. Le pedí a Claude que anotara lo que ha observado trabajando conmigo:</p></div>
+  <div class="sec-h"><h2>Cómo trabajo</h2><p class="lead">Desarrollo con IA (Claude) por práctico, no por necesidad: yo defino la regla de negocio, valido el resultado y no apruebo la primera versión de nada. Le pedí a Claude que anotara lo que ha observado trabajando conmigo (opinión “objetiva” de Claude, la IA con la que desarrollo):</p></div>
   <div class="obs" id="obs"></div>
 </div></section>
 
@@ -390,7 +390,9 @@ const cases=[
  {i:'db',c:'#0d7680',t:'Migración a historial completo',tag:'Datos',p:'Los tableros solo veían ventanas cortas por límites de almacenamiento.',h:'Moví los cálculos a bases Access con todo el historial y guardé solo los resultados en la nube.',e:'Cada desarrollo pasó a producción solo tras validar diferencia cero contra la versión anterior.'},
  {i:'user',c:'#4f8f96',t:'Expediente de operador',tag:'Riesgo',p:'La información de cada operador estaba repartida en varios reportes.',h:'Una ficha por operador y por cliente que junta seguridad, jornadas, descansos e incidentes, con ligas Oro, Plata y Bronce.',e:'Roles de acceso, bitácora de cada cambio y seguimiento de acciones correctivas.'},
  {i:'truck',c:'#c58a12',t:'Simulador de unidades disponibles',tag:'Ingresos',p:'Una unidad parada no genera beneficio.',h:'Un simulador que cruza la carta operativa con la operación real para encontrar unidades libres por zona y horario.',e:'Base para ofrecer servicios adicionales con unidades que hoy no se usan.'},
- {i:'grid',c:'#0b4a52',t:'Estándar de tableros y portal',tag:'Gestión',p:'Cada tablero se veía y se filtraba distinto.',h:'Definí el estándar de la empresa (formatos, filtros, semáforos) y un portal con una sola entrada.',e:'Cada persona ve solo lo que corresponde a su rol.'}
+ {i:'grid',c:'#0b4a52',t:'Estándar de tableros y portal',tag:'Gestión',p:'Cada tablero se veía y se filtraba distinto.',h:'Definí el estándar de la empresa (formatos, filtros, semáforos) y un portal con una sola entrada.',e:'Cada persona ve solo lo que corresponde a su rol.'},
+ {i:'truck',c:'#2e6f8e',t:'Recorridos y eventos de manejo',tag:'Seguridad',p:'Los eventos de seguridad, ADAS y cruces de ferrocarril se revisaban en reportes separados, sin ver la ruta donde ocurrieron.',h:'Un tablero que junta la ruta de cada viaje con sus eventos y los ordena por operador, con filtros por periodo, tipo de evento, unidad y conductor.',e:'En producción en el portal, con los mismos niveles de seguridad que el resto.'},
+ {i:'shield',c:'#8a4f9e',t:'Alarmas de cámaras',tag:'Seguridad',p:'Las alarmas de las cámaras vivían en bases separadas por semestre, difíciles de revisar en conjunto.',h:'Un tablero con peso por tipo de alarma, detalle hasta el evento individual y una lista de unidades desconectadas.',e:'En producción en el portal, con acceso por reporte asignado a cada usuario.'}
 ];
 $('#cases').innerHTML=cases.map(c=>`<div class="case" style="--c:${c.c}"><div class="top"><div class="ci">${svg(c.i)}</div><div><div class="tag">${c.tag}</div><h3>${c.t}</h3></div></div><dl><dt>Problema</dt><dd>${c.p}</dd><dt>Qué hice</dt><dd>${c.h}</dd><dt>Estado</dt><dd>${c.e}</dd></dl></div>`).join('');
 
