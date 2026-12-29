@@ -55,7 +55,15 @@ p{margin:0 0 12px}
 .ba .k{font-size:13px;color:#a9d3d6;font-weight:600}
 .ba .v{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .ba .was{color:#f3a4b8;text-decoration:line-through;text-decoration-thickness:1px;font-size:14px}
-.ba .now{font-weight:700;font-size:17px;color:#fff}
+.ba .now{font-weight:800;font-size:19px;color:#fff}
+.ba .now::before{content:"→ ";color:var(--gold)}
+.hero-ba{padding:6px 0 18px;text-align:left}
+.hero-ba .hk{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#a9d3d6}
+.hero-ba .hn{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:6px 0 4px;font-weight:900;letter-spacing:-.02em;line-height:1}
+.hero-ba .h7{font-size:clamp(28px,5vw,36px);color:#f3a4b8;text-decoration:line-through;text-decoration-thickness:3px}
+.hero-ba .ar{font-size:clamp(28px,5vw,36px);color:var(--gold)}
+.hero-ba .h1{font-size:clamp(52px,9vw,72px);color:var(--gold)}
+.hero-ba .hc{font-size:15px;color:#e6f4f4;max-width:30em}
 .note{font-size:13px;color:var(--soft);margin:10px 0 0}
 .glass .note{color:#a9d3d6}
 .ribbon{padding-top:clamp(20px,3vw,36px)}
@@ -185,7 +193,8 @@ footer a{color:var(--gold);font-weight:700}
     </div>
   </div>
   <div class="glass" aria-label="Antes y después en Lipu">
-    <h3>Hoy en Lipu Monterrey: antes y después de la plataforma</h3>
+    <h3>Lo que cambió en Lipu Monterrey</h3>
+    <div class="hero-ba"><div class="hk">Score operativo de operadores</div><div class="hn"><span class="h7">7 días</span><span class="ar">→</span><span class="h1">1 día</span></div><div class="hc">de desfase. El reporte oficial llegaba con una semana de retraso; hoy la alerta sale al día siguiente.</div></div>
     <div id="lipu"></div>
     <p class="note">Plataforma en desarrollo desde abril 2026.</p>
   </div>
@@ -288,7 +297,6 @@ const I={
 const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 
 const lipu=[
- ['clock','Seguimiento','Reporte con una semana de atraso','Alerta al día siguiente'],
  ['db','Historial','Ventanas cortas','Historia completa'],
  ['grid','Acceso','Tableros sueltos','Un portal, vista por rol'],
  ['lock','Calidad de datos','Revisión a ojo','Candados en cada carga']
