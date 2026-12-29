@@ -350,7 +350,7 @@ function render(){
   return `<div class="q ${pick!=null?'done':''}"><div class="num">${qi+1}</div><h3>${q.t}</h3><div class="opts">${q.o.map((o,i)=>`<button type="button" class="opt" data-q="${q.id}" data-i="${i}" aria-pressed="${pick===i}">${esc(o[0])}</button>`).join('')}</div>${pick!=null?`<div class="ans ${cls(q.o[pick][2])}">${esc(q.o[pick][1])}</div>`:''}</div>`}).join('');
  const n=['lugar','sueldo','ingles','titulo'].filter(k=>A[k]!=null).length+(A.exp&&A.exp.area&&A.exp.n?1:0);
  $('#prog').textContent=n+' de 5';
- const vs=S>=Q.length;$('#qs').hidden=vs;$('#nav').hidden=vs;$('#back').hidden=S===0;const nx=$('#next');nx.disabled=!ok(Math.min(S,Q.length-1));nx.textContent=S===Q.length-1?'Ver resultado':'Siguiente';
+ const vs=S>=Q.length;$('.qhead').style.display=vs?'none':'';$('#qs').hidden=vs;$('#nav').hidden=vs;$('#back').hidden=S===0;const nx=$('#next');nx.disabled=!ok(Math.min(S,Q.length-1));nx.textContent=S===Q.length-1?'Ver resultado':'Siguiente';
  $('#pbar').style.width=(n/5*100)+'%';
  verdict(n,vs);
 }
